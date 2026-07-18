@@ -1,0 +1,23 @@
+<form action="{{ url_for('users_patch', id=user.id) }}" method="post">
+  <div>
+    <label for="user-name">
+      Имя:
+      <input type="text" id="user-name" name="name" value="{{ user.name }}">
+    </label>
+    {% if errors['name'] %}
+    <div>{{ errors['name'] }}</div>
+    {% endif %}
+  </div>
+  <div>
+    <label for="user-email">
+      Email:
+      <input type="text" id="user-email" name="email" value="{{ user.email }}">
+    </label>
+    {% if errors['email'] %}
+    <div>{{ errors['email'] }}</div>
+    {% endif %}
+  </div>
+  <div>
+    <button type="submit" title="Submit form">Обновить</button>
+  </div>
+</form>

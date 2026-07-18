@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список пользователей</title>
+</head>
+<body>
+    {% if messages %}
+        <ul class=flashes>
+        {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    <h1>Список пользователей</h1>
+    
+    <!-- Форма поиска -->
+    <form action="{{ url_for('users_index') }}" method="get">
+        <label for="search">Поиск по имени:</label>
+        <input 
+            type="text" 
+            id="search" 
+            name="search" 
+            placeholder="Введите имя..."
+            value="{{ search_term }}"
+        >
+        <button type="submit">Найти</button>
+    </form>
+    
+    {% if search_term %}
+        <p>Результаты поиска по запросу: <strong>"{{ search_term }}"</strong></p>
+    {% endif %}
+    
+    <ul>
+        {% for user in users %}
+        <li><a href="{{ url_for('users_show', user_id=user.id) }}">{{user.name}}</a></li>
+        {% else %}
+        <li>Пользователи не найдены</li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{{ url_for('users_index') }}">Показать всех</a>
+</body>
+</html>

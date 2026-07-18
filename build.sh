@@ -1,0 +1,1 @@
+psql -a -d "postgresql://sasha:sasha0512@localhost:5432/hexlet" -f init.sql
